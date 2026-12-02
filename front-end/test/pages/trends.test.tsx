@@ -73,4 +73,14 @@ describe("Trends page", () => {
       "Second trend",
     ]);
   });
+
+  it("invites students to share a trend, with the guide that explains how", () => {
+    render(<Trends trends={trends} />);
+
+    const invitation = within(screen.getByRole("region", { name: "Une tendance à partager ?" }));
+    expect(invitation.getByRole("link", { name: "Proposer une tendance" })).toHaveAttribute(
+      "href",
+      "https://github.com/Ghoutibk/AppDevXplore/blob/main/CONTRIBUTING.md#proposer-une-tendance",
+    );
+  });
 });

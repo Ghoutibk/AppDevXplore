@@ -1,9 +1,12 @@
 import type { GetStaticProps } from "next";
 import type { TrendsOfSpecialty } from "@/application/get-trends";
 import { loadTrends } from "@/composition/trends";
+import { SOURCE_CODE_URL } from "@/domain/site";
 import type { Specialty } from "@/domain/specialty";
+import { ButtonLink } from "@/ui/atoms/button-link/button-link";
 import { Seo } from "@/ui/atoms/seo/seo";
 import { TrendCard } from "@/ui/molecules/trend-card/trend-card";
+import { CallToAction } from "@/ui/organisms/call-to-action/call-to-action";
 import { FeatureSection } from "@/ui/organisms/feature-section/feature-section";
 import { PageIntro } from "@/ui/organisms/page-intro/page-intro";
 import { MainTemplate } from "@/ui/templates/main-template/main-template";
@@ -11,6 +14,8 @@ import { MainTemplate } from "@/ui/templates/main-template/main-template";
 interface Props {
   trends: TrendsOfSpecialty[];
 }
+
+const TREND_GUIDE_URL = `${SOURCE_CODE_URL}/blob/main/CONTRIBUTING.md#proposer-une-tendance`;
 
 const sections: Record<Specialty, { id: string; kicker: string; title: string; description: string }> = {
   data: {
@@ -57,6 +62,16 @@ export default function Trends({ trends }: Props) {
             ))}
           </FeatureSection>
         ))}
+        <CallToAction
+          kicker="// contribuer"
+          title="Une tendance à partager ?"
+          description="Cette sélection est faite par les étudiants. Propose une tendance par une pull request : elle sera relue avant d'être publiée."
+          action={
+            <ButtonLink href={TREND_GUIDE_URL} variant="primary">
+              Proposer une tendance
+            </ButtonLink>
+          }
+        />
       </MainTemplate>
     </>
   );
