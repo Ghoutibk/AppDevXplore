@@ -7,6 +7,7 @@ interface Props {
 /** The pages of the site, in menu order. A page joins the menu once it exists. */
 const links = [
     { href: "/#specialites", label: "Projets" },
+    { href: "/tendances", label: "Tendances" },
     { href: "/tendances-github", label: "GitHub" },
 ];
 
