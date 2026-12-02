@@ -11,5 +11,7 @@ export interface TrendsOfSpecialty {
 export async function getTrends(catalog: TrendCatalog): Promise<TrendsOfSpecialty[]> {
   const trends = await catalog.findAll();
 
-  return specialties.map((specialty) => ({ specialty, trends: trends.filter((trend) => trend.specialty === specialty) }));
+  return specialties
+    .map((specialty) => ({ specialty, trends: trends.filter((trend) => trend.specialty === specialty) }))
+    .filter((specialtyTrends) => specialtyTrends.trends.length > 0);
 }

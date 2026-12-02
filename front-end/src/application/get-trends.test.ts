@@ -40,4 +40,12 @@ describe("getTrends", () => {
       ["artificial-intelligence", ["Local models"]],
     ]);
   });
+
+  it("leaves out the specialties that have no trend yet", async () => {
+    const catalog = new FakeTrendCatalog([trend("DuckDB", "data"), trend("Local models", "artificial-intelligence")]);
+
+    const trends = await getTrends(catalog);
+
+    expect(trends.map(({ specialty }) => specialty)).toEqual(["data", "artificial-intelligence"]);
+  });
 });
