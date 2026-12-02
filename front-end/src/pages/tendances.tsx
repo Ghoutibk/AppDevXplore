@@ -1,5 +1,16 @@
+import type { GetStaticProps } from "next";
+import type { TrendsOfSpecialty } from "@/application/get-trends";
+import { loadTrends } from "@/composition/trends";
 import { PageIntro } from "@/ui/organisms/page-intro/page-intro";
 import { MainTemplate } from "@/ui/templates/main-template/main-template";
+
+interface Props {
+  trends: TrendsOfSpecialty[];
+}
+
+export const getStaticProps: GetStaticProps<Props> = async () => ({
+  props: { trends: await loadTrends() },
+});
 
 export default function Trends() {
   return (
