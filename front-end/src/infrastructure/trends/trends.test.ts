@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Trend } from "@/domain/trend";
+import { artificialIntelligenceTrends } from "./artificial-intelligence";
 import { cybersecurityTrends } from "./cybersecurity";
 import { dataTrends } from "./data";
 
@@ -12,5 +13,9 @@ describe("trends", () => {
 
   it("explains cybersecurity trends", () => {
     expect(specialtiesOf(cybersecurityTrends)).toEqual(["cybersecurity"]);
+  });
+
+  it("explains artificial intelligence trends", () => {
+    expect(specialtiesOf(artificialIntelligenceTrends)).toEqual(["artificial-intelligence"]);
   });
 });
