@@ -80,6 +80,7 @@ export default function Home() {
             icon="trending"
             title="Tendances"
             description="Les technologies et les pratiques qui comptent en ce moment, expliquées simplement."
+            link={{ href: "/tendances", label: "Voir les tendances" }}
           />
           <FeatureCard
             appearance="ruled"
