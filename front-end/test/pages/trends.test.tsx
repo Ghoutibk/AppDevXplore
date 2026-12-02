@@ -40,6 +40,16 @@ describe("Trends page", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it("describes itself to browsers and search engines", () => {
+    render(<Trends trends={trends} />);
+
+    expect(document.title).toBe("Tendances · DevXplore");
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "Les technologies et les pratiques qui comptent en ce moment en data, cybersécurité et IA, expliquées simplement pour les étudiants.",
+    );
+  });
+
   it("loads the trends when the site is built", async () => {
     expect(await getStaticProps({} as GetStaticPropsContext)).toEqual({ props: { trends } });
   });
