@@ -19,4 +19,13 @@ describe("TrendCard", () => {
       screen.getByText("Une base de données qui tient dans un fichier et interroge en SQL tes fichiers CSV."),
     ).toBeInTheDocument();
   });
+
+  it("links to the resource that explains the trend further", () => {
+    render(<TrendCard trend={duckDb} />);
+
+    expect(screen.getByRole("link", { name: "En savoir plus : Documentation de DuckDB" })).toHaveAttribute(
+      "href",
+      "https://duckdb.org/docs/",
+    );
+  });
 });

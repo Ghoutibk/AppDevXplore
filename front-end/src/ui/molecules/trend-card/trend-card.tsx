@@ -1,4 +1,5 @@
 import type { Trend } from "@/domain/trend";
+import { ResourceLink } from "@/ui/atoms/resource-link/resource-link";
 import { Typography } from "@/ui/atoms/typography/typography";
 
 interface Props {
@@ -16,6 +17,7 @@ export const TrendCard = ({ trend }: Props) => {
                     {trend.summary}
                 </Typography>
             </div>
+            <ResourceLink href={trend.furtherReading.url}>En savoir plus : {trend.furtherReading.label}</ResourceLink>
         </article>
     );
 };
