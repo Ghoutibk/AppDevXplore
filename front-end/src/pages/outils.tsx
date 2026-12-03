@@ -1,9 +1,12 @@
 import type { GetStaticProps } from "next";
 import type { ToolsOfSpecialty } from "@/application/get-tools";
 import { loadTools } from "@/composition/tools";
+import { SOURCE_CODE_URL } from "@/domain/site";
 import type { Specialty } from "@/domain/specialty";
 import type { ToolKind } from "@/domain/tool-kind";
+import { ButtonLink } from "@/ui/atoms/button-link/button-link";
 import { Seo } from "@/ui/atoms/seo/seo";
+import { CallToAction } from "@/ui/organisms/call-to-action/call-to-action";
 import { FeatureSection } from "@/ui/organisms/feature-section/feature-section";
 import { PageIntro } from "@/ui/organisms/page-intro/page-intro";
 import { ToolGroup } from "@/ui/organisms/tool-group/tool-group";
@@ -12,6 +15,8 @@ import { MainTemplate } from "@/ui/templates/main-template/main-template";
 interface Props {
   tools: ToolsOfSpecialty[];
 }
+
+const TOOL_GUIDE_URL = `${SOURCE_CODE_URL}/blob/main/CONTRIBUTING.md#proposer-un-outil-ou-un-skill`;
 
 const sections: Record<Specialty, { id: string; kicker: string; title: string; description: string }> = {
   data: {
@@ -71,6 +76,16 @@ export default function Tools({ tools }: Props) {
             ))}
           </FeatureSection>
         ))}
+        <CallToAction
+          kicker="// contribuer"
+          title="Un outil ou un skill à partager ?"
+          description="Cette sélection est faite par les étudiants. Propose le tien par une pull request : il sera relu avant d'être publié."
+          action={
+            <ButtonLink href={TOOL_GUIDE_URL} variant="primary">
+              Proposer un outil
+            </ButtonLink>
+          }
+        />
       </MainTemplate>
     </>
   );

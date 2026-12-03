@@ -85,4 +85,14 @@ describe("Tools page", () => {
       "First skill",
     ]);
   });
+
+  it("invites students to share a tool, with the guide that explains how", () => {
+    render(<Tools tools={tools} />);
+
+    const invitation = within(screen.getByRole("region", { name: "Un outil ou un skill à partager ?" }));
+    expect(invitation.getByRole("link", { name: "Proposer un outil" })).toHaveAttribute(
+      "href",
+      "https://github.com/Ghoutibk/AppDevXplore/blob/main/CONTRIBUTING.md#proposer-un-outil-ou-un-skill",
+    );
+  });
 });
