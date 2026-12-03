@@ -17,6 +17,16 @@ describe("Not found page", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it("names itself in the browser tab", () => {
+    render(<NotFound />);
+
+    expect(document.title).toBe("Page introuvable · DevXplore");
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "Cette page de DevXplore n'existe pas, ou elle a changé d'adresse.",
+    );
+  });
+
   it("leads lost visitors back to the home page", () => {
     render(<NotFound />);
 
