@@ -8,6 +8,7 @@ interface Props {
 const links = [
     { href: "/#specialites", label: "Projets" },
     { href: "/tendances", label: "Tendances" },
+    { href: "/outils", label: "Outils" },
     { href: "/tendances-github", label: "GitHub" },
 ];
 
