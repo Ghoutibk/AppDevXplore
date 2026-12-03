@@ -19,9 +19,8 @@ export async function getTools(catalog: ToolCatalog): Promise<ToolsOfSpecialty[]
 
   return specialties.map((specialty) => ({
     specialty,
-    kinds: toolKinds.map((kind) => ({
-      kind,
-      tools: tools.filter((tool) => tool.specialty === specialty && tool.kind === kind),
-    })),
+    kinds: toolKinds
+      .map((kind) => ({ kind, tools: tools.filter((tool) => tool.specialty === specialty && tool.kind === kind) }))
+      .filter((kindTools) => kindTools.tools.length > 0),
   }));
 }

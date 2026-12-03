@@ -48,4 +48,21 @@ describe("getTools", () => {
       ["artificial-intelligence", [["software", ["PyTorch"]], ["agent-skill", ["trl-training"]]]],
     ]);
   });
+
+  it("leaves out the kinds of tools a specialty has none of yet", async () => {
+    const catalog = new FakeToolCatalog([
+      tool("JupyterLab", "data", "software"),
+      tool("static-analysis", "cybersecurity", "agent-skill"),
+      tool("PyTorch", "artificial-intelligence", "software"),
+      tool("trl-training", "artificial-intelligence", "agent-skill"),
+    ]);
+
+    const tools = await getTools(catalog);
+
+    expect(tools.map(({ specialty, kinds }) => [specialty, kinds.map(({ kind }) => kind)])).toEqual([
+      ["data", ["software"]],
+      ["cybersecurity", ["agent-skill"]],
+      ["artificial-intelligence", ["software", "agent-skill"]],
+    ]);
+  });
 });
