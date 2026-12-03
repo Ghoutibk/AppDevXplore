@@ -1,6 +1,6 @@
-import { Children, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Icon } from "@/ui/atoms/icon/icon";
-import { withFrenchSpacing } from "@/ui/atoms/typography/french-spacing";
+import { withFrenchSpacingIn } from "@/ui/atoms/typography/french-spacing";
 
 interface Props {
     href: string;
@@ -11,7 +11,7 @@ interface Props {
 export const ResourceLink = ({ href, children }: Props) => {
     return (
         <a href={href} className="self-start py-3 text-caption1 text-balance text-accent-text">
-            {Children.map(children, (child) => (typeof child === "string" ? withFrenchSpacing(child) : child))}{" "}
+            {withFrenchSpacingIn(children)}{" "}
             <span className="inline-block align-[-0.15em]">
                 <Icon name="arrow-right" size={16} />
             </span>
