@@ -104,6 +104,10 @@ Les concepts du métier, tels que le code les nomme. Chaque nouveau concept s'aj
 | Point de départ | `startingPoint` | ressource en ligne pour démarrer un projet                                |
 | Tendance        | `Trend`       | technologie ou pratique qui compte en ce moment dans une spécialité, expliquée simplement |
 | Pour en savoir plus | `furtherReading` | ressource en ligne qui explique une tendance plus en détail            |
+| Outil           | `Tool`        | ce qu'un étudiant installe pour pratiquer sa spécialité : un logiciel ou un skill d'agent IA |
+| Logiciel        | `software`    | outil à installer sur sa machine                                            |
+| Skill d'agent IA | `agent-skill` | outil qui apprend une tâche à un agent de code (Claude Code, Codex…) : un dossier avec un fichier `SKILL.md` |
+| Installation    | `installation` | page officielle qui explique comment installer un outil                    |
 
 ## Contribuer
 
