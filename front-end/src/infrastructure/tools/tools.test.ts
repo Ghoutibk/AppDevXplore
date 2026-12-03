@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Tool } from "@/domain/tool";
 import { toolKinds } from "@/domain/tool-kind";
+import { cybersecurityTools } from "./cybersecurity";
 import { dataTools } from "./data";
 
 const specialtiesOf = (tools: readonly Tool[]) => [...new Set(tools.map((tool) => tool.specialty))];
@@ -10,5 +11,10 @@ describe("tools", () => {
   it("equips data students with software and agent skills", () => {
     expect(specialtiesOf(dataTools)).toEqual(["data"]);
     expect(kindsCovered(dataTools)).toEqual(toolKinds);
+  });
+
+  it("equips cybersecurity students with software and agent skills", () => {
+    expect(specialtiesOf(cybersecurityTools)).toEqual(["cybersecurity"]);
+    expect(kindsCovered(cybersecurityTools)).toEqual(toolKinds);
   });
 });
