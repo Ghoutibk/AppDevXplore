@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Tool } from "@/domain/tool";
 import { toolKinds } from "@/domain/tool-kind";
+import { artificialIntelligenceTools } from "./artificial-intelligence";
 import { cybersecurityTools } from "./cybersecurity";
 import { dataTools } from "./data";
 
@@ -16,5 +17,10 @@ describe("tools", () => {
   it("equips cybersecurity students with software and agent skills", () => {
     expect(specialtiesOf(cybersecurityTools)).toEqual(["cybersecurity"]);
     expect(kindsCovered(cybersecurityTools)).toEqual(toolKinds);
+  });
+
+  it("equips artificial intelligence students with software and agent skills", () => {
+    expect(specialtiesOf(artificialIntelligenceTools)).toEqual(["artificial-intelligence"]);
+    expect(kindsCovered(artificialIntelligenceTools)).toEqual(toolKinds);
   });
 });
