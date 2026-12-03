@@ -86,7 +86,9 @@ couleur en dur.
 
 Le texte utilise Figtree, la police par défaut du design system Astryx de Meta. Les surtitres et le
 terminal utilisent JetBrains Mono. Les deux sont chargées par `next/font` dans `src/pages/_app.tsx`.
-Tout texte passe par l'atome `Typography` et ses 14 variantes, de `display` à `caption4`.
+Tout texte passe par l'atome `Typography` et ses 14 variantes, de `display` à `caption4`. Il applique
+la typographie française : l'espace avant « : ; ! ? » devient insécable, pour que la ponctuation ne
+passe jamais seule en début de ligne. Écris donc une espace ordinaire, `Typography` s'occupe du reste.
 
 ### Langage omniprésent
 
