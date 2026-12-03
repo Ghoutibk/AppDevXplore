@@ -1,4 +1,5 @@
 import type { Tool } from "@/domain/tool";
+import { ResourceLink } from "@/ui/atoms/resource-link/resource-link";
 import { Typography } from "@/ui/atoms/typography/typography";
 
 interface Props {
@@ -16,6 +17,7 @@ export const ToolCard = ({ tool }: Props) => {
                     {tool.summary}
                 </Typography>
             </div>
+            <ResourceLink href={tool.installation.url}>Pour l&apos;installer : {tool.installation.label}</ResourceLink>
         </article>
     );
 };
