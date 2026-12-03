@@ -1,8 +1,24 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Navigation } from "./navigation";
 
+const router = vi.hoisted(() => ({ pathname: "/" }));
+
+vi.mock("next/compat/router", () => ({
+  useRouter: () => router,
+}));
+
+const currentLinks = () =>
+  within(screen.getByRole("navigation"))
+    .getAllByRole("link")
+    .filter((link) => link.getAttribute("aria-current") === "page")
+    .map((link) => link.textContent);
+
 describe("Navigation", () => {
+  beforeEach(() => {
+    router.pathname = "/";
+  });
+
   it("is a navigation landmark named by its label", () => {
     render(<Navigation label="Navigation principale" />);
 
@@ -19,5 +35,23 @@ describe("Navigation", () => {
       ["Outils", "/outils"],
       ["GitHub", "/tendances-github"],
     ]);
+  });
+
+  it.each([
+    ["/tendances", "Tendances"],
+    ["/outils", "Outils"],
+    ["/tendances-github", "GitHub"],
+  ])("marks the link to %s as the current page", (pathname, label) => {
+    router.pathname = pathname;
+
+    render(<Navigation label="Navigation principale" />);
+
+    expect(currentLinks()).toEqual([label]);
+  });
+
+  it("marks no link as the current page on the home page", () => {
+    render(<Navigation label="Navigation principale" />);
+
+    expect(currentLinks()).toEqual([]);
   });
 });
