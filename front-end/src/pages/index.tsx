@@ -86,7 +86,7 @@ export default function Home() {
             appearance="ruled"
             icon="terminal"
             title="Outils et skills"
-            description="Les outils à installer et les compétences à travailler pour bien démarrer."
+            description="Les outils et les skills d'agents IA à installer pour bien démarrer."
             link={{ href: "/outils", label: "Voir les outils" }}
           />
           <FeatureCard

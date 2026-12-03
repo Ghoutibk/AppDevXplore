@@ -86,6 +86,14 @@ describe("Home page", () => {
     expect(screen.getByRole("link", { name: "Voir les tendances" })).toHaveAttribute("href", "/tendances");
   });
 
+  it("announces tools and AI agent skills to install", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByText("Les outils et les skills d'agents IA à installer pour bien démarrer."),
+    ).toBeInTheDocument();
+  });
+
   it("leads to the tools", () => {
     render(<Home />);
 
