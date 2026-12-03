@@ -16,6 +16,7 @@ describe("Navigation", () => {
     expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["Projets", "/#specialites"],
       ["Tendances", "/tendances"],
+      ["Outils", "/outils"],
       ["GitHub", "/tendances-github"],
     ]);
   });

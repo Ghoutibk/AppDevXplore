@@ -98,6 +98,33 @@ la liste du bon fichier :
 
 La page « Tendances » affiche la tendance dans la section de sa spécialité, dans l'ordre du fichier.
 
+## Proposer un outil ou un skill
+
+Les outils vivent dans `front-end/src/infrastructure/tools/`, un fichier par spécialité : `data.ts`,
+`cybersecurity.ts` et `artificial-intelligence.ts`. Pour en proposer un, ajoute un objet à la liste
+du bon fichier :
+
+```ts
+{
+  name: "Wireshark",
+  specialty: "cybersecurity",
+  kind: "software", // ou "agent-skill"
+  summary: "Ce que l'outil fait pour l'étudiant, en une ou deux phrases, au tutoiement.",
+  installation: { label: "Site de Wireshark", url: "https://www.wireshark.org/download.html" },
+},
+```
+
+- `kind` : `"software"` pour un logiciel à installer sur sa machine, `"agent-skill"` pour un skill
+  d'agent IA (un dossier avec un fichier `SKILL.md`, pour Claude Code, Codex…).
+- `installation` : la page officielle qui explique comment l'installer. Pour un skill, le dossier du
+  skill sur GitHub. Vérifie que le lien répond.
+- Un outil doit être gratuit. Un skill doit venir d'un dépôt public dont tu as lu le code : un skill
+  peut lancer des commandes sur la machine de l'étudiant.
+- En cybersécurité, rappelle dans `summary` le cadre légal quand l'outil sert à attaquer.
+
+La page « Outils et skills » affiche l'outil dans la section de sa spécialité, logiciels d'abord,
+dans l'ordre du fichier.
+
 ## Règles d'ingénierie
 
 - **Clean Architecture** : les dépendances vont toujours vers le domaine (voir le README).
