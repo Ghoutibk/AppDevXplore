@@ -42,6 +42,16 @@ describe("Tools page", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it("describes itself to browsers and search engines", () => {
+    render(<Tools tools={tools} />);
+
+    expect(document.title).toBe("Outils et skills · DevXplore");
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "Les outils à installer et les skills d'agents IA pour pratiquer la data, la cybersécurité et l'IA, choisis pour les étudiants.",
+    );
+  });
+
   it("loads the tools when the site is built", async () => {
     expect(await getStaticProps({} as GetStaticPropsContext)).toEqual({ props: { tools } });
   });
