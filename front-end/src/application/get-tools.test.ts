@@ -65,4 +65,15 @@ describe("getTools", () => {
       ["artificial-intelligence", ["software", "agent-skill"]],
     ]);
   });
+
+  it("leaves out the specialties that have no tool yet", async () => {
+    const catalog = new FakeToolCatalog([
+      tool("JupyterLab", "data", "software"),
+      tool("trl-training", "artificial-intelligence", "agent-skill"),
+    ]);
+
+    const tools = await getTools(catalog);
+
+    expect(tools.map(({ specialty }) => specialty)).toEqual(["data", "artificial-intelligence"]);
+  });
 });

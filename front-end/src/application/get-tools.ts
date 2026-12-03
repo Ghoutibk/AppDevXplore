@@ -17,10 +17,12 @@ export interface ToolsOfSpecialty {
 export async function getTools(catalog: ToolCatalog): Promise<ToolsOfSpecialty[]> {
   const tools = await catalog.findAll();
 
-  return specialties.map((specialty) => ({
-    specialty,
-    kinds: toolKinds
-      .map((kind) => ({ kind, tools: tools.filter((tool) => tool.specialty === specialty && tool.kind === kind) }))
-      .filter((kindTools) => kindTools.tools.length > 0),
-  }));
+  return specialties
+    .map((specialty) => ({
+      specialty,
+      kinds: toolKinds
+        .map((kind) => ({ kind, tools: tools.filter((tool) => tool.specialty === specialty && tool.kind === kind) }))
+        .filter((kindTools) => kindTools.tools.length > 0),
+    }))
+    .filter((specialtyTools) => specialtyTools.kinds.length > 0);
 }
