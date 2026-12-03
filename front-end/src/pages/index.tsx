@@ -87,6 +87,7 @@ export default function Home() {
             icon="terminal"
             title="Outils et skills"
             description="Les outils à installer et les compétences à travailler pour bien démarrer."
+            link={{ href: "/outils", label: "Voir les outils" }}
           />
           <FeatureCard
             appearance="ruled"

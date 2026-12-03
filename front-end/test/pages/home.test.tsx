@@ -70,20 +70,26 @@ describe("Home page", () => {
     expect(specialties.queryByText("Bientôt")).not.toBeInTheDocument();
   });
 
-  it("points to the other resources, some coming soon", () => {
+  it("points to the other resources, all available", () => {
     render(<Home />);
 
     const resources = within(screen.getByRole("region", { name: "Pour aller plus loin" }));
     for (const resource of ["Tendances", "Outils et skills", "Tendances GitHub"]) {
       expect(resources.getByRole("heading", { level: 3, name: resource })).toBeInTheDocument();
     }
-    expect(resources.getAllByText("Bientôt")).toHaveLength(1);
+    expect(resources.queryByText("Bientôt")).not.toBeInTheDocument();
   });
 
   it("leads to the trends", () => {
     render(<Home />);
 
     expect(screen.getByRole("link", { name: "Voir les tendances" })).toHaveAttribute("href", "/tendances");
+  });
+
+  it("leads to the tools", () => {
+    render(<Home />);
+
+    expect(screen.getByRole("link", { name: "Voir les outils" })).toHaveAttribute("href", "/outils");
   });
 
   it("leads to the GitHub trends", () => {
