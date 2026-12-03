@@ -1,5 +1,5 @@
 import type { Project } from "@/domain/project";
-import { Icon } from "@/ui/atoms/icon/icon";
+import { ResourceLink } from "@/ui/atoms/resource-link/resource-link";
 import { Typography } from "@/ui/atoms/typography/typography";
 
 interface Props {
@@ -26,12 +26,7 @@ export const ProjectCard = ({ project }: Props) => {
                     </li>
                 ))}
             </ul>
-            <a href={project.startingPoint.url} className="self-start py-3 text-caption1 text-balance text-accent-text">
-                Pour démarrer : {project.startingPoint.label}{" "}
-                <span className="inline-block align-[-0.15em]">
-                    <Icon name="arrow-right" size={16} />
-                </span>
-            </a>
+            <ResourceLink href={project.startingPoint.url}>Pour démarrer : {project.startingPoint.label}</ResourceLink>
         </article>
     );
 };

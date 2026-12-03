@@ -77,7 +77,13 @@ describe("Home page", () => {
     for (const resource of ["Tendances", "Outils et skills", "Tendances GitHub"]) {
       expect(resources.getByRole("heading", { level: 3, name: resource })).toBeInTheDocument();
     }
-    expect(resources.getAllByText("Bientôt")).toHaveLength(2);
+    expect(resources.getAllByText("Bientôt")).toHaveLength(1);
+  });
+
+  it("leads to the trends", () => {
+    render(<Home />);
+
+    expect(screen.getByRole("link", { name: "Voir les tendances" })).toHaveAttribute("href", "/tendances");
   });
 
   it("leads to the GitHub trends", () => {

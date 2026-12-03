@@ -15,6 +15,7 @@ describe("Navigation", () => {
     const links = within(screen.getByRole("navigation")).getAllByRole("link");
     expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["Projets", "/#specialites"],
+      ["Tendances", "/tendances"],
       ["GitHub", "/tendances-github"],
     ]);
   });

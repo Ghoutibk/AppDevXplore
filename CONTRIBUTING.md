@@ -76,6 +76,28 @@ ajoute un objet à la liste du bon fichier :
 
 La page de la spécialité affiche l'idée dans la section de son niveau, dans l'ordre du fichier.
 
+## Proposer une tendance
+
+Les tendances vivent dans `front-end/src/infrastructure/trends/`, un fichier par spécialité :
+`data.ts`, `cybersecurity.ts` et `artificial-intelligence.ts`. Pour en proposer une, ajoute un objet à
+la liste du bon fichier :
+
+```ts
+{
+  title: "DuckDB, l'analyse sans serveur",
+  specialty: "data",
+  summary: "Ce que c'est et pourquoi ça compte en ce moment, en une ou deux phrases, au tutoiement.",
+  furtherReading: { label: "Documentation de DuckDB", url: "https://duckdb.org/docs/" },
+},
+```
+
+- `summary` : explique la tendance à un étudiant qui n'en a jamais entendu parler, sans jargon.
+- `furtherReading` : une seule ressource pour en savoir plus, gratuite et en accès libre. Vérifie que
+  le lien répond.
+- Une tendance qui n'est plus d'actualité peut être retirée : propose-le dans une pull request.
+
+La page « Tendances » affiche la tendance dans la section de sa spécialité, dans l'ordre du fichier.
+
 ## Règles d'ingénierie
 
 - **Clean Architecture** : les dépendances vont toujours vers le domaine (voir le README).

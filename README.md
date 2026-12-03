@@ -102,6 +102,8 @@ Les concepts du métier, tels que le code les nomme. Chaque nouveau concept s'aj
 | Niveau          | `Level`       | expérience que demande un projet : débutant, intermédiaire ou avancé        |
 | Compétence      | `skills`      | outil ou savoir-faire qu'un projet fait pratiquer                           |
 | Point de départ | `startingPoint` | ressource en ligne pour démarrer un projet                                |
+| Tendance        | `Trend`       | technologie ou pratique qui compte en ce moment dans une spécialité, expliquée simplement |
+| Pour en savoir plus | `furtherReading` | ressource en ligne qui explique une tendance plus en détail            |
 
 ## Contribuer
 
