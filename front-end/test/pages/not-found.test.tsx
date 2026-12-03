@@ -16,4 +16,10 @@ describe("Not found page", () => {
     expect(screen.getByText(/Cette page n'existe pas, ou elle a changé d'adresse/)).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
+
+  it("leads lost visitors back to the home page", () => {
+    render(<NotFound />);
+
+    expect(screen.getByRole("link", { name: "Revenir à l'accueil" })).toHaveAttribute("href", "/");
+  });
 });
