@@ -49,6 +49,14 @@ describe("Navigation", () => {
     expect(currentLinks()).toEqual([label]);
   });
 
+  it("marks the projects as the current page on the projects of a specialty", () => {
+    router.pathname = "/projets/[specialty]";
+
+    render(<Navigation label="Navigation principale" />);
+
+    expect(currentLinks()).toEqual(["Projets"]);
+  });
+
   it("marks no link as the current page on the home page", () => {
     render(<Navigation label="Navigation principale" />);
 

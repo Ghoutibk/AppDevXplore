@@ -5,13 +5,19 @@ interface Props {
     label: string;
 }
 
-/** The pages of the site, in menu order. A page joins the menu once it exists. */
+/**
+ * The pages of the site, in menu order. A page joins the menu once it exists.
+ * `section` is the address of the pages a link stands for, so that it marks them as current.
+ */
 const links = [
-    { href: "/#specialites", label: "Projets" },
-    { href: "/tendances", label: "Tendances" },
-    { href: "/outils", label: "Outils" },
-    { href: "/tendances-github", label: "GitHub" },
+    { href: "/#specialites", label: "Projets", section: "/projets" },
+    { href: "/tendances", label: "Tendances", section: "/tendances" },
+    { href: "/outils", label: "Outils", section: "/outils" },
+    { href: "/tendances-github", label: "GitHub", section: "/tendances-github" },
 ];
+
+const isInSection = (pathname: string | undefined, section: string) =>
+    pathname === section || (pathname?.startsWith(`${section}/`) ?? false);
 
 const linkClasses = "inline-flex min-h-11 items-center rounded-[10px] px-2.5 text-caption2";
 const currentClasses = "text-ink underline decoration-accent decoration-2 underline-offset-[6px]";
@@ -25,7 +31,7 @@ export const Navigation = ({ label }: Props) => {
         <nav aria-label={label}>
             <ul className="-mx-2.5 flex flex-wrap gap-1">
                 {links.map((link) => {
-                    const isCurrent = link.href === pathname;
+                    const isCurrent = isInSection(pathname, link.section);
 
                     return (
                         <li key={link.href}>
