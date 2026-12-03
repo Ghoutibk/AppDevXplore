@@ -22,7 +22,7 @@ describe("ToolCard", () => {
   it("links to the page that explains how to install the tool", () => {
     render(<ToolCard tool={wireshark} />);
 
-    expect(screen.getByRole("link", { name: "Pour l'installer : Site de Wireshark" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Pour l'installer : Site de Wireshark" })).toHaveAttribute(
       "href",
       "https://www.wireshark.org/download.html",
     );

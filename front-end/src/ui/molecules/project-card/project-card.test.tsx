@@ -30,7 +30,7 @@ describe("ProjectCard", () => {
   it("links to the resource that gets the project started", () => {
     render(<ProjectCard project={openData} />);
 
-    expect(screen.getByRole("link", { name: "Pour démarrer : data.gouv.fr" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Pour démarrer : data.gouv.fr" })).toHaveAttribute(
       "href",
       "https://www.data.gouv.fr/",
     );
