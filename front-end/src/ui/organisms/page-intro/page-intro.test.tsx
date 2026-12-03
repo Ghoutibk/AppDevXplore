@@ -18,4 +18,17 @@ describe("PageIntro", () => {
     expect(screen.getByText("// github")).toBeInTheDocument();
     expect(screen.getByText("Les dépôts qui montent, par spécialité.")).toBeInTheDocument();
   });
+
+  it("offers the actions it is given", () => {
+    render(
+      <PageIntro
+        kicker="// 404"
+        title="Page introuvable"
+        lead="Cette page n'existe pas."
+        actions={<button type="button">Revenir en arrière</button>}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Revenir en arrière" })).toBeInTheDocument();
+  });
 });
