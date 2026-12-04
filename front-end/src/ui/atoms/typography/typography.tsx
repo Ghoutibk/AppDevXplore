@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { withFrenchSpacingIn } from "./french-spacing";
 
 type Variant =
     | "display"
@@ -80,7 +81,7 @@ export const Typography = ({ variant, component, color, id, children }: Props) =
 
     return (
         <Element id={id} className={className}>
-            {children}
+            {withFrenchSpacingIn(children)}
         </Element>
     );
 };

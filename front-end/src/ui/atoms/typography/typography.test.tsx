@@ -22,6 +22,14 @@ describe("Typography", () => {
     expect(screen.getByRole("paragraph")).toHaveTextContent("Des ressources pour les étudiants");
   });
 
+  it("keeps high punctuation on the line of the word before it", () => {
+    render(<Typography variant="body-base">Comprendre les attaques pour mieux défendre : CTF, durcissement</Typography>);
+
+    expect(screen.getByRole("paragraph").textContent).toBe(
+      "Comprendre les attaques pour mieux défendre : CTF, durcissement",
+    );
+  });
+
   it.each(["caption1", "caption2", "caption3", "caption4"] as const)("renders %s inline", (variant) => {
     render(<Typography variant={variant}>Bientôt</Typography>);
 
