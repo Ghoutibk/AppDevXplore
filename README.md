@@ -30,34 +30,7 @@ npm run dev       # http://localhost:3000
 Le build interroge l'API de recherche de GitHub pour la page « Tendances GitHub » : il lui faut un
 accès réseau. Sans jeton, GitHub accepte 10 recherches par minute, assez pour un build. Pour relever
 cette limite, définis `GITHUB_TOKEN` (un jeton GitHub sans droit particulier) : la CI le fait déjà.
-La liste est donc figée au moment du build : elle se met à jour à chaque déploiement, au moins une
-fois par jour (voir « Mise en ligne »).
-
-## Mise en ligne
-
-La CI (`.github/workflows/ci.yml`) met le site en ligne sur Firebase Hosting, une fois le lint, les
-types, les tests et le build passés :
-
-- après chaque fusion dans `main` ;
-- chaque matin, vers 5 h UTC, pour que les tendances GitHub restent fraîches ;
-- à la main, depuis l'onglet **Actions** du dépôt : workflow « CI », bouton « Run workflow » sur `main`.
-
-Le job `deploy` publie le build que la CI vient de vérifier. Il se connecte à Firebase avec le secret
-`FIREBASE_SERVICE_ACCOUNT` : la clé JSON d'un compte de service qui n'a que le rôle
-« Administrateur Firebase Hosting ». Pour le recréer :
-
-1. dans la console Google Cloud du projet `devxplore-off`, crée un compte de service avec ce seul rôle ;
-2. dans l'onglet « Clés » de ce compte, crée une clé JSON ;
-3. enregistre-la comme secret du dépôt avec `gh secret set FIREBASE_SERVICE_ACCOUNT < cle.json`,
-   puis supprime le fichier.
-
-N'utilise pas la clé « Admin SDK » des paramètres du projet Firebase : elle donne bien plus de droits
-que nécessaire.
-
-GitHub suspend les workflows planifiés d'un dépôt public resté 60 jours sans activité : il suffit
-alors de réactiver le workflow « CI » dans l'onglet **Actions**.
-
-`npm run deploy` reste possible depuis sa machine, avec la Firebase CLI connectée au projet.
+La liste est donc figée au moment du build et se met à jour à chaque déploiement.
 
 ## Architecture
 

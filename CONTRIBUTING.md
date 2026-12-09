@@ -19,7 +19,6 @@ Le hook `commit-msg` refuse tout message qui ne suit pas Conventional Commits.
 1. Crée une branche depuis `main` pour un lot de travail : `feat/projets-par-specialite`, `fix/favicon`…
 2. Avance en **baby steps** : un comportement, un test vert, un commit.
 3. Ouvre une PR vers `main` en remplissant le modèle. **Le mainteneur relit, valide et fusionne.**
-   La fusion met le site en ligne.
 4. Une PR porte **au plus trois fonctionnalités**.
 
 ### Baby steps : un commit = un changement
