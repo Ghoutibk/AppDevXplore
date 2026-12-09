@@ -4,9 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    # Every morning, so that the GitHub trends stay fresh. Minute 17: GitHub delays runs on the hour.
-    - cron: "17 5 * * *"
 
 permissions:
   contents: read
