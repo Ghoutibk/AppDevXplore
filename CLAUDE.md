@@ -19,6 +19,4 @@ Toutes les règles du README et du guide de contribution s'appliquent :
   avant d'ouvrir la PR.
 - Le propriétaire valide et fusionne lui-même les PR : n'en fusionne jamais une.
 - `npm run deploy` publie le site en production : ne le lance jamais sans son accord explicite.
-- La CI déploie aussi en production depuis `main` : ne la déclenche (`gh workflow run`) et n'en
-  relance aucun job sans son accord explicite.
 - N'installe aucune dépendance sans son accord.
